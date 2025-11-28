@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ComponentFinder-API/ComponentFinder-API.csproj" />
+  <Project Path="PCFinder/PCFinder.csproj" />
+</Solution>

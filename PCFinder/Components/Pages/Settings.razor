@@ -1,0 +1,45 @@
+﻿@page "/Settings"
+@rendermode InteractiveServer
+
+<h3 class="mb-3">Parser Settings</h3>
+
+<div class="card p-3 shadow-sm">
+    <div class="mb-3">
+        <label class="form-label">Domain</label>
+        <InputText class="form-control" @bind-Value="SelectedParseSettings.Domain" placeholder="example.com" />
+    </div>
+    
+    <div class="mb-3">
+        <label class="form-label">Select Tags (comma-separated)</label>
+        <InputText class="form-control" @bind-Value="@SelectedParseSettings.TagsSplit" placeholder="div.title, span.price, a.link" />
+    </div>
+
+    <button class="btn btn-primary w-100" @onclick="@AddParseSettingsAsync">Save</button>
+    
+</div>
+
+@if (_saved)
+{
+    <div class="alert alert-success mt-3">
+        Settings saved successfully.
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+    <tr>
+        <th>Domain</th>
+        <th>Tag</th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var parseSetting in  _parseSettings.Where(x => x != null))
+    {
+        <tr>
+            <td>@parseSetting.Domain</td>
+            <td>@string.Join(", ", parseSetting.Tags)</td>
+        </tr>
+    }
+    </tbody>
+</table>
+

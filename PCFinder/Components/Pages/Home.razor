@@ -1,0 +1,135 @@
+﻿@page "/"
+@using PCFinder.Interfaces
+@using PCFinder.Models
+@inject IScraperService ScraperService
+@rendermode InteractiveServer
+
+<PageTitle>PC Finder - Track PC Component Prices</PageTitle>
+
+<h1>PC Component Price Tracker</h1>
+
+<p>Track prices for PC components and find the best deals.</p>
+
+<!-- Add Component Form -->
+<div class="card mb-3">
+    <div class="card-header">
+        <h5>Add New Component</h5>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="componentName">Component Name:</label>
+                    <input type="text" class="form-control" id="componentName" @bind="_newComponent.Name"
+                           placeholder="Enter component name"/>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label for="componentType">Component Type:</label>
+                    <select class="form-control" id="componentType" @bind="_newComponent.Type">
+                        <option value="">Select type</option>
+                        <option value="CPU">CPU</option>
+                        <option value="GPU">GPU</option>
+                        <option value="RAM">RAM</option>
+                        <option value="SSD">SSD</option>
+                        <option value="HDD">HDD</option>
+                        <option value="Motherboard">Motherboard</option>
+                        <option value="PSU">PSU</option>
+                        <option value="Case">Case</option>
+                        <option value="Cooler">Cooler</option>
+                        <option value="Monitor">Monitor</option>
+                        <option value="Keyboard">Keyboard</option>
+                        <option value="Mouse">Mouse</option>
+                        <option value="Headphones">Headphones</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-2">
+            <div class="col-md-12">
+                <div class="form-group">
+                    <label for="componentUrl">Product URL:</label>
+                    <input type="text" class="form-control" id="componentUrl" @bind="_newComponent.Url"
+                           placeholder="Enter product URL (e.g., https://8bit.by/...)"/>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col">
+                <button class="btn btn-primary" @onclick="AddCustomComponent"
+                        disabled="@(string.IsNullOrWhiteSpace(_newComponent.Name)
+                                  || string.IsNullOrWhiteSpace(_newComponent.Type)
+                                  || string.IsNullOrWhiteSpace(_newComponent.Url) || _isAdding)">
+                    Add Component
+                </button>
+                @if (_isAdding)
+                {
+                    <span class="ms-2">Adding component...</span>
+                }
+            </div>
+        </div>
+
+        @if (!string.IsNullOrEmpty(_addError))
+        {
+            <div class="row mt-3">
+                <div class="col">
+                    <div class="alert alert-danger">
+                        @_addError
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+
+@if (_components == null)
+{
+    <p><em>Loading...</em></p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Current Price</th>
+            <th>Lowest Price</th>
+            <th>Delta</th>
+            <th>Last Updated</th>
+            <th>Actions</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var component in _components)
+        {
+            <tr>
+                <td><a href="/component/@component.Id">@component.Name</a></td>
+                <td>@component.Type</td>
+                <td>
+                    @if (component.CurrentPrice == -1)
+                    {
+                        <span>Loading...</span>
+                    }
+                    else
+                    {
+                        <span>@FormatPrice(component.CurrentPrice)</span>
+                    }
+                </td>
+                <td>@FormatPrice(component.LowestPrice)</td>
+                <td>@Delta(component.CurrentPrice, component.LowestPrice)</td>
+                <td>@component.LastUpdated.ToString("MM/dd/yyyy HH:mm")</td>
+                <td>
+                    <button class="btn btn-primary btn-sm" @onclick="@(e => UpdatePrice(component))"
+                            disabled="@(component.CurrentPrice == -1)">Update Price
+                    </button>
+                    <button class="btn btn-danger btn-sm" @onclick="@(e => Remove(component))">Remove</button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

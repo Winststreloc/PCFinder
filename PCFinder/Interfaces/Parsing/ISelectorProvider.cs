@@ -1,6 +1,9 @@
-﻿namespace PCFinder.Interfaces;
+﻿using PCFinder.Models;
+
+namespace PCFinder.Interfaces.Parsing;
 
 public interface ISelectorProvider
 {
-    List<string>? GetSelectors(string domain);
+    Task<ParseSetting[]> GetSelectors();
+    Task<ParseSetting> GetSelectorsByDomain(string domain);
 }

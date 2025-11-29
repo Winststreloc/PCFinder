@@ -1,8 +1,9 @@
-﻿using PuppeteerSharp;
+﻿using PCFinder.Models;
+using PuppeteerSharp;
 
-namespace PCFinder.Interfaces;
+namespace PCFinder.Interfaces.Parsing;
 
 public interface IPriceExtractor
 {
-    Task<string?> ExtractRawPriceAsync(IPage page, List<string> selectors);
+    Task<string?> ExtractRawPriceAsync(IPage page, ParseSetting parseSetting);
 }

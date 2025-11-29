@@ -1,11 +1,9 @@
-using System.Globalization;
-using System.Text.RegularExpressions;
 using PCFinder.Interfaces;
-using PuppeteerSharp;
+using PCFinder.Interfaces.Parsing;
 
-namespace PCFinder.Services;
+namespace PCFinder.Services.Parsing;
 
-public partial class ScraperService : IScraperService
+public class ScraperService : IScraperService
 {
     private readonly IDomainResolver _domainResolver;
     private readonly ISelectorProvider _selectorProvider;
@@ -35,14 +33,14 @@ public partial class ScraperService : IScraperService
         }
         
         var domain = _domainResolver.ExtractDomain(url);
-        var selectors = _selectorProvider.GetSelectors(domain);
-        if (selectors == null)
+        var parseSetting =  await _selectorProvider.GetSelectorsByDomain(domain);
+        if (parseSetting == null)
         {
             return null;
         }
 
         var page = await _htmlLoader.LoadPageAsync(url);
-        var raw = await _priceExtractor.ExtractRawPriceAsync(page, selectors);
+        var raw = await _priceExtractor.ExtractRawPriceAsync(page, parseSetting);
         return _priceParser.Parse(raw ?? "");
     }
 }

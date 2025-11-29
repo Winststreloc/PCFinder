@@ -2,7 +2,10 @@ using PCFinder.Components;
 using PCFinder.Config;
 using PCFinder.Interfaces;
 using PCFinder.Interfaces.Http;
+using PCFinder.Interfaces.Parsing;
 using PCFinder.Services;
+using PCFinder.Services.Api;
+using PCFinder.Services.Parsing;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,12 +27,12 @@ builder.Services.AddScoped<IComponentsApi, ComponentsApi>();
 builder.Services.AddScoped<IPriceHistoryApi, PriceHistoryApi>();
 
 builder.Services.AddSingleton<IBrowserService, BrowserService>();
-builder.Services.AddSingleton<IDomainResolver, DomainResolver>();
-builder.Services.AddSingleton<IHtmlLoader, HTMLLoader>();
-builder.Services.AddSingleton<IPriceParser, PriceParser>();
-builder.Services.AddSingleton<IPriceExtractor, PriceExtractor>();
-builder.Services.AddSingleton<IScraperService, ScraperService>();
-builder.Services.AddSingleton<ISelectorProvider, SelectorProvider>();
+builder.Services.AddScoped<IDomainResolver, DomainResolver>();
+builder.Services.AddScoped<IHtmlLoader, HTMLLoader>();
+builder.Services.AddScoped<IPriceParser, PriceParser>();
+builder.Services.AddScoped<IPriceExtractor, PriceExtractor>();
+builder.Services.AddScoped<IScraperService, ScraperService>();
+builder.Services.AddScoped<ISelectorProvider, SelectorProvider>();
 
 builder.Services.AddAutoMapper(o =>
 {

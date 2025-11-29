@@ -1,5 +1,6 @@
 using ComponentFinder_API.DB;
 using ComponentFinder_API.Services;
+using ComponentFinder_API.Services.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);

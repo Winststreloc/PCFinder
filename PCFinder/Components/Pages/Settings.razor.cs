@@ -21,6 +21,8 @@ public partial class Settings(IParseSettingsApi parseSettingsApi, IMapper mapper
         _firstRender = false;
         
         _parseSettings = await parseSettingsApi.GetAllAsync();
+        
+        StateHasChanged();
     }
 
     private async Task AddParseSettingsAsync()

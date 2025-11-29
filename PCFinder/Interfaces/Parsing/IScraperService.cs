@@ -1,4 +1,4 @@
-﻿namespace PCFinder.Interfaces;
+﻿namespace PCFinder.Interfaces.Parsing;
 
 public interface IScraperService
 {

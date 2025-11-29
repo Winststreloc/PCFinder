@@ -1,5 +1,5 @@
 ﻿using ComponentFinder_API.Dtos;
-using ComponentFinder_API.Services;
+using ComponentFinder_API.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ComponentFinder_API.Controllers;
@@ -17,6 +17,22 @@ public class ParseSettingsController(IParseSettingsRepository repository) : Cont
             .Select(domain => new ParseSettingsDto
                 { Domain = domain.Name, Tags = domain.DomainTags.Select(x => x.Tag.Name).ToArray() })
             .ToList();
+
+        return Ok(result);
+    }
+    
+    [HttpGet("d/{domain}")]
+    public async Task<IActionResult> GetByDomain(string domain)
+    {
+        var data = await repository.GetDomain(domain);
+
+        if (data == null) return NotFound();
+        
+        var result = new ParseSettingsDto
+        {
+            Domain = data.Name,
+            Tags = data.DomainTags.Select(x => x.Tag.Name).ToArray()
+        };
 
         return Ok(result);
     }
